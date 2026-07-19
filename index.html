@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medo's Morning Check-in ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#ffe8ef,#fff8fb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    color:#444;
+}
+
+.card{
+    background:white;
+    width:90%;
+    max-width:700px;
+    padding:45px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    text-align:center;
+}
+
+h1{
+    color:#ff4f8b;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#ff4f8b;
+}
+
+p{
+    font-size:20px;
+    line-height:1.7;
+}
+
+button{
+    padding:15px 40px;
+    margin:12px;
+    font-size:18px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:#ff6b9f;
+    color:white;
+    transition:.25s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    background:#ff4f8b;
+}
+
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="page0">
+<h1>❤️ Medo's Morning Check-in ❤️</h1>
+
+<p>
+Good morning my love ☀️
+</p>
+
+<p>
+Before you start your day, there's something very important we need to check...
+</p>
+
+<button onclick="showPage(1)">Start ❤️</button>
+</div>
+
+<div id="page1" class="hidden">
+
+<h2>Question 1</h2>
+
+<p>Did you wake up knowing how special and insanely talented you are?</p>
+
+<button onclick="answer1(true)">YES</button>
+<button onclick="answer1(false)">NO</button>
+
+</div>
+
+<div id="page2yes" class="hidden">
+
+<h2>CORRECT!! ❤️</h2>
+
+<p>
+I hope you always see yourself the way I see you! You're genuinely so special and I hope you never forget that my love.
+</p>
+
+<button onclick="showPage(3)">Next ➜</button>
+
+</div>
+
+<div id="page2no" class="hidden">
+
+<h2>INCORRECT!! ❤️</h2>
+
+<p>
+This is the wrong answer and I am here to always remind you that you're so special, so talented and capable of more than you realise baby.
+</p>
+
+<button onclick="showPage(3)">Next ➜</button>
+
+</div>
+
+<div id="page3" class="hidden">
+
+<h2>Question 2</h2>
+
+<p>Do you know there's someone who is always cheering you on?</p>
+
+<button onclick="answer2(true)">YES</button>
+<button onclick="answer2(false)">NO</button>
+
+</div>
+
+<div id="page4yes" class="hidden">
+
+<h2>CORRECT!! ❤️</h2>
+
+<p>
+I hope you know I'll always be in your corner, supporting and believing in you baby!
+</p>
+
+<button onclick="showPage(5)">Next ➜</button>
+
+</div>
+
+<div id="page4no" class="hidden">
+
+<h2>INCORRECT!! ❤️</h2>
+
+<p>
+This is so wrong ☹️ You will always have me cheering you on even from across the world in a different country. I believe in you more than you know my love.
+</p>
+
+<button onclick="showPage(5)">Next ➜</button>
+
+</div>
+
+<div id="page5" class="hidden">
+
+<h2>Final Question</h2>
+
+<p>Do you know how much I love you?</p>
+
+<button onclick="showPage(6)">NO</button>
+
+</div>
+
+<div id="page6" class="hidden">
+
+<h1>❤️ One Last Thing... ❤️</h1>
+
+<p>
+I don't think you'll ever truly understand just how much I love you and how much you mean to me.
+</p>
+
+<p>
+I'm so proud of you and the way you keep going no matter how hard things get.
+</p>
+
+<p>
+I know life hasn't always been easy for you and you've had to be strong and independent from such a young age. But even with everything you've been through you've never given up. That is something I admire so much about you.
+</p>
+
+<p>
+I love how positive you are and how you can always make me laugh. I love your sense of humour and the way you bring happiness into not just my life but also everyone around you.
+</p>
+
+<p>
+I hope with me you know you don't have to carry everything alone. I want to be someone who supports you, believes in you and reminds you every day how loved you are.
+</p>
+
+<p>
+I'm so proud of the person you are and everything you're becoming, Amir. ❤️
+</p>
+
+<h2>Love you always ❤️</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function hideAll(){
+    const pages=document.querySelectorAll("[id^='page']");
+    pages.forEach(p=>p.classList.add("hidden"));
+}
+
+function showPage(num){
+    hideAll();
+    document.getElementById("page"+num).classList.remove("hidden");
+}
+
+function answer1(yes){
+    hideAll();
+    document.getElementById(yes ? "page2yes":"page2no").classList.remove("hidden");
+}
+
+function answer2(yes){
+    hideAll();
+    document.getElementById(yes ? "page4yes":"page4no").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
